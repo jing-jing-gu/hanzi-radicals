@@ -187,7 +187,8 @@ export function createBackend({ storage = createMemoryStorage(), now = () => Dat
       if (radicalId && !radicalById.has(radicalId)) {
         throw new ApiError(404, 'Radical not found.');
       }
-      const n = Math.min(30, Math.max(1, Number(size) || 10));
+      const poolLen = radicalId ? DECK.filter((c) => c.radicalId === radicalId).length : DECK.length;
+      const n = Math.min(30, poolLen, Math.max(1, Number(size) || 10));
       const data = load();
       const practice = {
         id: data.nextSessionId++,

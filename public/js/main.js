@@ -27,6 +27,8 @@ function initialStrictness() {
 const state = {
   view: 'loading',
   stats: null,
+  query: '',
+  filter: 'all',
   strictness: initialStrictness(),
   listenSeconds: storedListen > 0 && storedListen <= 60 ? storedListen : DEFAULT_LISTEN_SECONDS,
   practice: null,
@@ -119,10 +121,11 @@ async function showHome() {
 function radicalCard(r) {
   const done = r.mastered === r.chars.length;
   const pct = Math.round((r.seen / r.chars.length) * 100);
+  const wide = r.radical.length > 2;
   return `
-    <button class="radical-card ${done ? 'done' : ''}" data-action="practice-radical" data-radical="${esc(r.id)}">
+    <button class="radical-card ${done ? 'done' : ''}" data-action="practice-radical" data-radical="${esc(r.id)}" data-count="${r.chars.length}">
       <div class="rad-top">
-        <span class="rad-glyph" lang="zh-CN">${esc(r.radical)}</span>
+        <span class="rad-glyph ${wide ? 'wide' : ''}" lang="zh-CN">${esc(r.radical)}</span>
         <span class="rad-meta">
           <strong lang="zh-CN">${esc(r.name)}</strong>
           <small>${esc(r.pinyin)} · ${esc(r.meaning)}</small>
@@ -136,6 +139,22 @@ function radicalCard(r) {
       </div>
       <div class="rad-bar" aria-hidden="true"><div style="width:${pct}%"></div></div>
     </button>`;
+}
+
+function filteredRadicals(radicals) {
+  const q = state.query.trim().toLowerCase();
+  return radicals.filter((r) => {
+    if (state.filter === 'progress' && (r.seen === 0 || r.mastered === r.chars.length)) return false;
+    if (state.filter === 'mastered' && r.mastered < r.chars.length) return false;
+    if (!q) return true;
+    return (
+      r.radical.toLowerCase().includes(q) ||
+      r.name.toLowerCase().includes(q) ||
+      r.pinyin.toLowerCase().includes(q) ||
+      r.meaning.toLowerCase().includes(q) ||
+      r.chars.some((ch) => ch === q)
+    );
+  });
 }
 
 function renderHome() {
@@ -185,10 +204,18 @@ function renderHome() {
 
       <section class="panel">
         <div class="panel-head">
-          <h2>Choose a radical (10 characters each)</h2>
+          <h2>All radicals (${t ? t.radicals : '…'})</h2>
+          <div class="rad-controls">
+            <input class="rad-search" type="search" placeholder="Search radical, name, or char…" value="${esc(state.query)}" data-setting="rad-search" aria-label="Search radicals">
+            <div class="chips" role="group" aria-label="Filter radicals">
+              <button class="chip ${state.filter === 'all' ? 'on' : ''}" data-action="rad-filter" data-filter="all">All</button>
+              <button class="chip ${state.filter === 'progress' ? 'on' : ''}" data-action="rad-filter" data-filter="progress">Learning</button>
+              <button class="chip ${state.filter === 'mastered' ? 'on' : ''}" data-action="rad-filter" data-filter="mastered">Mastered</button>
+            </div>
+          </div>
         </div>
         <div class="radicals-grid">
-          ${s ? s.radicals.map(radicalCard).join('') : '<p class="muted">Loading…</p>'}
+          ${s ? (filteredRadicals(s.radicals).map(radicalCard).join('') || '<p class="muted">No matching radicals.</p>') : '<p class="muted">Loading…</p>'}
         </div>
       </section>
 
@@ -200,10 +227,10 @@ function renderHome() {
 // Practice session
 // ---------------------------------------------------------------------------
 
-async function startPractice(radicalId = null) {
+async function startPractice(radicalId = null, count = 10) {
   unlockAudio();
   try {
-    const { session } = await api.startSession(10, radicalId);
+    const { session } = await api.startSession(count, radicalId);
     state.practice = {
       id: session.id,
       radicalId,
@@ -571,9 +598,13 @@ function renderSummary() {
 // ---------------------------------------------------------------------------
 
 const actions = {
-  start: () => startPractice(null),
-  'practice-radical': (el) => startPractice(el.dataset.radical),
-  'practice-again': () => startPractice(state.practice?.radicalId ?? null),
+  start: () => startPractice(null, 10),
+  'practice-radical': (el) => startPractice(el.dataset.radical, Number(el.dataset.count) || 10),
+  'practice-again': () => startPractice(state.practice?.radicalId ?? null, state.practice?.size ?? 10),
+  'rad-filter': (el) => {
+    state.filter = el.dataset.filter;
+    renderHome();
+  },
   home: () => showHome(),
   exit: () => exitPractice(),
   speak: () => startListeningTurn(),
@@ -615,6 +646,16 @@ app.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');
   if (!el || el.disabled) return;
   actions[el.dataset.action]?.(el, event);
+});
+
+app.addEventListener('input', (event) => {
+  if (event.target.dataset.setting === 'rad-search') {
+    state.query = event.target.value;
+    const grid = app.querySelector('.radicals-grid');
+    if (grid && state.stats) {
+      grid.innerHTML = filteredRadicals(state.stats.radicals).map(radicalCard).join('') || '<p class="muted">No matching radicals.</p>';
+    }
+  }
 });
 
 app.addEventListener('change', (event) => {

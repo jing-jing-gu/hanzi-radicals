@@ -349,10 +349,17 @@ body[data-view='practice'] #app { height: 100%; }
 .radical-card.done { border-color: #a5ed6e; background: #f8fff2; }
 .rad-top { display: flex; align-items: center; gap: 12px; }
 .rad-glyph {
-  width: 48px; height: 48px; border-radius: 12px; flex: none;
-  display: grid; place-items: center; font-size: 28px; font-weight: 700;
+  min-width: 48px; height: 48px; padding: 0 8px; border-radius: 12px; flex: none;
+  display: grid; place-items: center; font-size: 26px; font-weight: 700;
   background: #eaf6ff; color: var(--blue-dark);
 }
+.rad-glyph.wide { font-size: 17px; }
+.rad-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.rad-search {
+  font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 99px;
+  border: 2px solid var(--line); background: var(--soft); min-width: 220px;
+}
+.rad-search:focus { outline: none; border-color: var(--blue); background: #fff; }
 .radical-card.done .rad-glyph { background: var(--green-light); color: #3a8a00; }
 .rad-meta { flex: 1; display: grid; gap: 2px; min-width: 0; }
 .rad-meta strong { font-size: 16px; }
