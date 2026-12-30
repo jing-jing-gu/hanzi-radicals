@@ -27,7 +27,7 @@ export const RADICALS = [
     "radical": "丨",
     "name": "竖",
     "pinyin": "gǔn",
-    "meaning": "(same as 〡 HANGZHOU NUMERAL ONE) number one",
+    "meaning": "vertical stroke",
     "chars": [
       "中",
       "个",

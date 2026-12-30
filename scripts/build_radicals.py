@@ -341,7 +341,7 @@ def main() -> None:
         disp, cname = RADICAL_META.get(rnum, (base_char, f"{base_char}字旁"))
         rf = fields.get(base_char, {})
         rpy = unicodedata.normalize("NFC", rf.get("kMandarin", "").split()[0]) if rf.get("kMandarin") else unicodedata.normalize("NFC", pinyin(base_char, style=Style.TONE)[0][0])
-        rmean = compact_meaning(rf.get("kDefinition", "")) or base_char
+        rmean = "vertical stroke" if rnum == 2 else (compact_meaning(rf.get("kDefinition", "")) or base_char)
         rid = f"r{rnum:03d}"
         rad_list.append({
             "id": rid,
