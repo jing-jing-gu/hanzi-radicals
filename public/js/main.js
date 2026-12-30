@@ -128,7 +128,7 @@ function radicalCard(r) {
         <span class="rad-glyph ${wide ? 'wide' : ''}" lang="zh-CN">${esc(r.radical)}</span>
         <span class="rad-meta">
           <strong lang="zh-CN">${esc(r.name)}</strong>
-          <small>${esc(r.pinyin)} · ${esc(r.meaning)}</small>
+          <small>${r.pinyin ? `${esc(r.pinyin)} · ` : ''}${esc(r.meaning)}</small>
         </span>
         <span class="rad-badge ${done ? 'ok' : ''}">${r.seen}/${r.chars.length}</span>
       </div>

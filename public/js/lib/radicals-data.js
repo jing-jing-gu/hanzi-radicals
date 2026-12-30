@@ -26,7 +26,7 @@ export const RADICALS = [
     "num": 2,
     "radical": "丨",
     "name": "竖",
-    "pinyin": "gǔn",
+    "pinyin": "",
     "meaning": "vertical stroke",
     "chars": [
       "中",
@@ -42,7 +42,7 @@ export const RADICALS = [
     "num": 3,
     "radical": "丶",
     "name": "点",
-    "pinyin": "zhǔ",
+    "pinyin": "",
     "meaning": "dot",
     "chars": [
       "为",
@@ -58,7 +58,7 @@ export const RADICALS = [
     "num": 4,
     "radical": "丿",
     "name": "撇",
-    "pinyin": "piě",
+    "pinyin": "",
     "meaning": "line",
     "chars": [
       "么",
@@ -98,7 +98,7 @@ export const RADICALS = [
     "num": 6,
     "radical": "亅",
     "name": "竖钩",
-    "pinyin": "jué",
+    "pinyin": "",
     "meaning": "hook",
     "chars": [
       "了",
@@ -132,7 +132,7 @@ export const RADICALS = [
     "num": 8,
     "radical": "亠",
     "name": "京字头",
-    "pinyin": "tóu",
+    "pinyin": "",
     "meaning": "head",
     "chars": [
       "产",
@@ -224,7 +224,7 @@ export const RADICALS = [
     "num": 13,
     "radical": "冂",
     "name": "同字框",
-    "pinyin": "jiōng",
+    "pinyin": "",
     "meaning": "wide",
     "chars": [
       "最",
@@ -244,7 +244,7 @@ export const RADICALS = [
     "num": 14,
     "radical": "冖",
     "name": "秃宝盖",
-    "pinyin": "mì",
+    "pinyin": "",
     "meaning": "cover",
     "chars": [
       "军",
@@ -300,7 +300,7 @@ export const RADICALS = [
     "num": 17,
     "radical": "凵",
     "name": "凶字框",
-    "pinyin": "qiǎn",
+    "pinyin": "",
     "meaning": "receptacle",
     "chars": [
       "出",
@@ -359,7 +359,7 @@ export const RADICALS = [
     "num": 20,
     "radical": "勹",
     "name": "包字头",
-    "pinyin": "bāo",
+    "pinyin": "",
     "meaning": "wrap",
     "chars": [
       "包",
@@ -393,7 +393,7 @@ export const RADICALS = [
     "num": 22,
     "radical": "匚",
     "name": "三框栏",
-    "pinyin": "fāng",
+    "pinyin": "",
     "meaning": "box",
     "chars": [
       "匪",
@@ -411,7 +411,7 @@ export const RADICALS = [
     "num": 23,
     "radical": "匸",
     "name": "匸字旁",
-    "pinyin": "xì",
+    "pinyin": "",
     "meaning": "box",
     "chars": [
       "区",
@@ -467,7 +467,7 @@ export const RADICALS = [
     "num": 26,
     "radical": "卩",
     "name": "单耳旁",
-    "pinyin": "jié",
+    "pinyin": "",
     "meaning": "seal",
     "chars": [
       "却",
@@ -507,7 +507,7 @@ export const RADICALS = [
     "num": 28,
     "radical": "厶",
     "name": "私字旁",
-    "pinyin": "sī",
+    "pinyin": "",
     "meaning": "private, secret",
     "chars": [
       "去",
@@ -972,7 +972,7 @@ export const RADICALS = [
     "num": 54,
     "radical": "廴",
     "name": "建之旁",
-    "pinyin": "yǐn",
+    "pinyin": "",
     "meaning": "go",
     "chars": [
       "建",
@@ -1038,7 +1038,7 @@ export const RADICALS = [
     "num": 58,
     "radical": "彐",
     "name": "雪字底",
-    "pinyin": "jì",
+    "pinyin": "",
     "meaning": "snout",
     "chars": [
       "当",
@@ -1056,7 +1056,7 @@ export const RADICALS = [
     "num": 59,
     "radical": "彡",
     "name": "三撇旁",
-    "pinyin": "shān",
+    "pinyin": "",
     "meaning": "hair",
     "chars": [
       "影",
@@ -1075,7 +1075,7 @@ export const RADICALS = [
     "num": 60,
     "radical": "彳",
     "name": "双人旁",
-    "pinyin": "chì",
+    "pinyin": "",
     "meaning": "step with left foot; rad. no 60",
     "chars": [
       "得",
@@ -1489,7 +1489,7 @@ export const RADICALS = [
       "氇",
       "氆",
       "氅",
-      "氍"
+      "毹"
     ]
   },
   {
@@ -2865,7 +2865,7 @@ export const RADICALS = [
     "num": 162,
     "radical": "辶",
     "name": "走之旁",
-    "pinyin": "chuò",
+    "pinyin": "",
     "meaning": "walk; walking",
     "chars": [
       "这",
@@ -3268,8 +3268,8 @@ export const RADICALS = [
       "香",
       "馨",
       "馥",
-      "馝",
       "馧",
+      "馝",
       "馞"
     ]
   },
@@ -3614,8 +3614,8 @@ export const RADICALS = [
       "鼻",
       "鼾",
       "齁",
-      "鼽",
       "齇",
+      "鼽",
       "齉"
     ]
   },
@@ -12523,16 +12523,16 @@ export const CHARACTERS = [
     }
   },
   {
-    "id": "r082:氍",
+    "id": "r082:毹",
     "radicalId": "r082",
-    "hanzi": "氍",
-    "pinyin": "qú",
+    "hanzi": "毹",
+    "pinyin": "shū",
     "readings": [
-      "qú"
+      "shū"
     ],
-    "meaning": "fine woollen cloth",
+    "meaning": "rug",
     "words": {
-      "qú": "氍毹"
+      "shū": "氍毹"
     }
   },
   {
@@ -22172,17 +22172,6 @@ export const CHARACTERS = [
     }
   },
   {
-    "id": "r186:馝",
-    "radicalId": "r186",
-    "hanzi": "馝",
-    "pinyin": "bì",
-    "readings": [
-      "bì"
-    ],
-    "meaning": "fragrance",
-    "words": {}
-  },
-  {
     "id": "r186:馧",
     "radicalId": "r186",
     "hanzi": "馧",
@@ -22191,6 +22180,17 @@ export const CHARACTERS = [
       "yūn"
     ],
     "meaning": "馧",
+    "words": {}
+  },
+  {
+    "id": "r186:馝",
+    "radicalId": "r186",
+    "hanzi": "馝",
+    "pinyin": "bì",
+    "readings": [
+      "bì"
+    ],
+    "meaning": "fragrance",
     "words": {}
   },
   {
@@ -23758,17 +23758,6 @@ export const CHARACTERS = [
     "words": {}
   },
   {
-    "id": "r209:鼽",
-    "radicalId": "r209",
-    "hanzi": "鼽",
-    "pinyin": "qiú",
-    "readings": [
-      "qiú"
-    ],
-    "meaning": "clogged nose",
-    "words": {}
-  },
-  {
     "id": "r209:齇",
     "radicalId": "r209",
     "hanzi": "齇",
@@ -23777,6 +23766,17 @@ export const CHARACTERS = [
       "zhā"
     ],
     "meaning": "a pimple or red splotch on the nose",
+    "words": {}
+  },
+  {
+    "id": "r209:鼽",
+    "radicalId": "r209",
+    "hanzi": "鼽",
+    "pinyin": "qiú",
+    "readings": [
+      "qiú"
+    ],
+    "meaning": "clogged nose",
     "words": {}
   },
   {

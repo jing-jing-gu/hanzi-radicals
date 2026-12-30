@@ -21,6 +21,8 @@ DECK_DATA = Path("C:/Users/debby/repos/hanzi-cards/public/js/lib/deck-data.js")
 WORDS_DATA = Path("C:/Users/debby/repos/hanzi-cards/public/js/lib/words-data.js")
 OUT_PATH = ROOT / "public/js/lib/radicals-data.js"
 
+# Stroke/component radicals whose archaic character reading confuses learners.
+OMIT_RADICAL_PINYIN = {2, 3, 4, 6, 8, 13, 14, 17, 20, 22, 23, 26, 28, 54, 58, 59, 60, 162}
 NOISE_SENSE = re.compile(r"radical\b|\(Cant\.\)|^(a )?surname$", re.IGNORECASE)
 
 # Common positional / simplified radical display forms and Chinese names.
@@ -340,7 +342,9 @@ def main() -> None:
         base_char = unicodedata.normalize("NFKC", chr(0x2F00 + rnum - 1))
         disp, cname = RADICAL_META.get(rnum, (base_char, f"{base_char}字旁"))
         rf = fields.get(base_char, {})
-        rpy = unicodedata.normalize("NFC", rf.get("kMandarin", "").split()[0]) if rf.get("kMandarin") else unicodedata.normalize("NFC", pinyin(base_char, style=Style.TONE)[0][0])
+        rpy = "" if rnum in OMIT_RADICAL_PINYIN else (
+            unicodedata.normalize("NFC", rf.get("kMandarin", "").split()[0]) if rf.get("kMandarin") else unicodedata.normalize("NFC", pinyin(base_char, style=Style.TONE)[0][0])
+        )
         rmean = "vertical stroke" if rnum == 2 else (compact_meaning(rf.get("kDefinition", "")) or base_char)
         rid = f"r{rnum:03d}"
         rad_list.append({

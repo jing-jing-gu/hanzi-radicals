@@ -12,7 +12,7 @@ describe('radicals deck', () => {
     assert.ok(CHARACTERS.length > 1500);
     for (const r of RADICALS) {
       assert.ok(r.chars.length >= 1 && r.chars.length <= 10, `${r.radical} has 1-10 chars`);
-      assert.ok(r.name && r.pinyin && r.meaning);
+      assert.ok(r.name && r.meaning);
     }
     for (const c of CHARACTERS) {
       assert.ok(c.meaning, `${c.hanzi} has meaning`);
